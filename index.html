@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Simulador interactivo educativo de automatización de edificios: estacionamiento, puerta corrediza, elevador y monitoreo de servicios.">
+  <meta name="theme-color" content="#004b85">
+  <title>Edificio inteligente | Simulador de automatización — Unidad 7</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Sistemas de Automatización · Unidad 7</span>
+        <h1>Edificio inteligente <span class="accent">/ Laboratorio virtual</span></h1>
+        <p>Explora cuatro sistemas de control mediante simulaciones interactivas, señales, estados y condiciones de seguridad.</p>
+      </div>
+      <div class="header-badge"><span class="live-dot"></span> Simulación educativa <small>100 % local · sin servidor</small></div>
+    </div>
+  </header>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="container nav-links">
+      <a href="#resumen">Panel general</a><a href="#estacionamiento">Estacionamiento</a><a href="#acceso">Puerta corrediza</a><a href="#elevador">Elevador</a><a href="#servicios">Servicios</a><a href="#registro">Registro</a>
+    </div>
+  </nav>
+  <main>
+    <section class="section intro-section" id="resumen">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">1 · Vista general</span><h2>Centro de control del edificio</h2><p>Los cuatro subsistemas comparten un reloj de simulación. Sus indicadores se actualizan conforme interactúas con los controles.</p></div>
+        <div class="overview-layout">
+          <div class="building-card panel">
+            <div class="panel-top"><strong>Vista del edificio</strong><span class="pill" id="timeLabel">00:00 simulado</span></div>
+            <svg class="building-art" viewBox="0 0 620 370" role="img" aria-label="Ilustración de edificio con cinco niveles, estacionamiento, acceso, elevador y servicios">
+              <defs><linearGradient id="towerG" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e8f4fa"/><stop offset="1" stop-color="#95b9d2"/></linearGradient><linearGradient id="glassG" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9ebfa"/><stop offset="1" stop-color="#1283bf"/></linearGradient></defs>
+              <ellipse cx="315" cy="328" rx="265" ry="28" fill="#162d40" opacity=".12"/>
+              <path d="M165 86L341 41 493 105 319 151Z" fill="#d7e9f2" stroke="#5f8198" stroke-width="3"/><path d="M165 86V303L319 345V151Z" fill="url(#towerG)" stroke="#628198" stroke-width="3"/><path d="M319 151V345L493 289V105Z" fill="#d9eef9" stroke="#628198" stroke-width="3"/>
+              <g fill="url(#glassG)" stroke="#fafefe" stroke-width="4">
+                <path d="M185 112l38 10v32l-38-10Z M238 126l38 10v32l-38-10Z M185 163l38 10v32l-38-10Z M238 177l38 10v32l-38-10Z M185 214l38 10v32l-38-10Z M238 228l38 10v32l-38-10Z M185 265l38 10v32l-38-10Z M238 279l38 10v32l-38-10Z"/>
+                <path d="M343 163l52-16v35l-52 16Z M414 142l52-16v35l-52 16Z M343 214l52-16v35l-52 16Z M414 193l52-16v35l-52 16Z M343 265l52-16v35l-52 16Z M414 244l52-16v35l-52 16Z"/>
+              </g>
+              <path d="M291 304v31l25 7v-29Z" fill="#0067b1"/><path d="M108 301l207 43 230-57" fill="none" stroke="#667b89" stroke-width="9" stroke-linecap="round"/>
+              <path d="M80 311h84l54 18H119Z" fill="#e7f1f4" stroke="#6c8799" stroke-width="3"/><path d="M96 294h46l10 17H85Z" fill="#358ac1"/><circle cx="102" cy="316" r="8" fill="#283c4b"/><circle cx="149" cy="316" r="8" fill="#283c4b"/>
+              <g font-family="system-ui" font-weight="800" font-size="13" text-anchor="middle"><g><rect x="16" y="43" rx="9" width="155" height="35" fill="#004b85"/><text fill="white" x="93" y="66">Estacionamiento</text><path d="M130 78L114 270" stroke="#0067b1" stroke-width="2" stroke-dasharray="5 4"/></g><g><rect x="412" y="16" rx="9" width="150" height="35" fill="#004b85"/><text fill="white" x="487" y="39">Elevador · 5 pisos</text><path d="M475 51L410 120" stroke="#0067b1" stroke-width="2" stroke-dasharray="5 4"/></g><g><rect x="15" y="197" rx="9" width="138" height="35" fill="#007d8c"/><text fill="white" x="84" y="220">Acceso automático</text><path d="M153 213L293 327" stroke="#008f9c" stroke-width="2" stroke-dasharray="5 4"/></g><g><rect x="461" y="332" rx="9" width="145" height="31" fill="#007d8c"/><text fill="white" x="533" y="352">Servicios</text><path d="M504 332L482 270" stroke="#008f9c" stroke-width="2" stroke-dasharray="5 4"/></g></g>
+            </svg>
+            <p class="muted small">Ilustración conceptual. No representa una instalación eléctrica ni un plano ejecutivo.</p>
+          </div>
+          <div class="overview-side">
+            <div class="stat-grid">
+              <div class="stat"><span>Autos dentro</span><strong id="dashParking">0 / 12</strong><small id="dashParkingSub">12 lugares libres</small></div>
+              <div class="stat"><span>Puerta principal</span><strong id="dashDoor">Cerrada</strong><small id="dashDoorSub">Esperando detección</small></div>
+              <div class="stat"><span>Elevador</span><strong id="dashLift">Piso 1</strong><small id="dashLiftSub">Disponible</small></div>
+              <div class="stat"><span>Consumo instantáneo</span><strong id="dashPower">0.0 kW</strong><small id="dashPowerSub">Ilustrativo</small></div>
+            </div>
+            <div class="panel info-compact"><strong>¿Cómo usar la práctica?</strong><p>Selecciona un sistema, activa sus sensores y órdenes, observa las señales de entrada <b>I</b>, las salidas <b>Q</b> y los temporizadores <b>T</b>. Cada módulo muestra la lógica y los casos especiales que debes probar.</p><div class="row-actions"><button class="btn btn-secondary" id="pauseAll" type="button">Pausar reloj</button><button class="btn btn-outline" id="resetAll" type="button">Reiniciar edificio</button></div><span class="small muted" id="clockState" aria-live="polite">Simulación en ejecución</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="estacionamiento">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">2 · Control de estacionamiento · 10 %</span><h2>Acceso vehicular y aforo</h2><p>Gestiona el ingreso y salida mediante sensores, una barrera automática y un contador de ocupación. No se admiten entradas cuando el aforo alcanza el límite.</p></div>
+        <div class="module-layout">
+          <div class="panel simulator">
+            <div class="panel-top"><strong>Plano del estacionamiento</strong><span id="parkingStatus" class="status status-ok">Disponible</span></div>
+            <div class="parking-gates"><div class="gate-lane"><span>Entrada</span><div class="barrier" id="entryBarrier"><i></i></div><b id="entryGateLabel">Barrera cerrada</b></div><div class="gate-lane"><span>Salida</span><div class="barrier" id="exitBarrier"><i></i></div><b id="exitGateLabel">Barrera cerrada</b></div></div>
+            <div class="parking-spots" id="parkingSpots" role="img" aria-label="Doce cajones de estacionamiento"></div>
+            <div class="occupancy"><div><strong id="occupiedLabel">0 de 12 ocupados</strong><span id="freeLabel">12 libres</span></div><div class="meter"><div id="occupancyBar" style="width:0%"></div></div></div>
+          </div>
+          <div class="panel control-panel">
+            <h3>Panel de operación</h3>
+            <div class="row-actions"><button class="btn btn-primary" id="carEnter" type="button">🚘 Detectar auto en entrada</button><button class="btn btn-secondary" id="carExit" type="button">↗ Registrar salida</button></div>
+            <div class="switch-line"><label for="parkingAuto">Control automático de barreras</label><input id="parkingAuto" type="checkbox" checked></div>
+            <div class="switch-line"><label for="parkingFault">Simular fallo del sensor de entrada</label><input id="parkingFault" type="checkbox"></div>
+            <div class="row-actions"><button class="btn btn-outline" id="parkingFill" type="button">Llenar estacionamiento</button><button class="btn btn-outline" id="parkingClear" type="button">Vaciar</button></div>
+            <div class="signal-panel" id="parkingSignals" aria-live="polite"></div>
+            <div class="notice" id="parkingMessage" role="status">Listo para recibir vehículos.</div>
+            <details class="logic"><summary>Lógica del controlador y objetivos</summary><p><b>Entradas:</b> I1 sensor de entrada, I2 sensor de salida, I3 sensor de fallo (simulado). <b>Salidas:</b> Q1 barrera de entrada, Q2 barrera de salida, Q3 indicador COMPLETO. <b>Contador:</b> C1 ocupación (0–12). <b>Temporizador:</b> T1 cierre de barrera a los 3 s.</p><p>Prueba una entrada, una salida, el estacionamiento lleno y el sensor averiado. No permite ocupación negativa ni superior a 12.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="acceso">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">3 · Acceso con puerta corrediza · 10 %</span><h2>Puerta automática con protección</h2><p>El sensor de proximidad ordena abrir la puerta; el temporizador inicia el cierre cuando el área está libre. Si existe una obstrucción, el cierre se interrumpe.</p></div>
+        <div class="module-layout">
+          <div class="panel simulator door-sim"><div class="panel-top"><strong>Vista frontal de la puerta</strong><span id="doorStatus" class="status status-ok">Cerrada</span></div><div class="door-scene"><div class="door-sensor" id="doorSensorGraphic">● SENSOR</div><div class="door-frame"><div class="door-track"></div><div class="door-leaf door-left" id="doorLeft"><div class="door-handle"></div></div><div class="door-leaf door-right" id="doorRight"><div class="door-handle"></div></div><div class="door-object" id="doorObject" aria-hidden="true">🚶</div></div><span class="door-floor">ACCESO PRINCIPAL · CONTROL AUTOMÁTICO</span></div><div class="door-caption" id="doorProgress">Puerta cerrada. Esperando presencia.</div></div>
+          <div class="panel control-panel"><h3>Sensores y mandos</h3><div class="row-actions"><button class="btn btn-primary" id="doorApproach" type="button">🚶 Detectar persona</button><button class="btn btn-secondary" id="doorForceClose" type="button">Solicitar cierre</button></div><div class="switch-line"><label for="doorObstacle">Obstáculo en el umbral (fotocelda)</label><input id="doorObstacle" type="checkbox"></div><div class="switch-line"><label for="doorLock">Bloqueo / fuera de servicio</label><input id="doorLock" type="checkbox"></div><div class="signal-panel" id="doorSignals" aria-live="polite"></div><div class="notice" id="doorMessage" role="status">Acerca una persona para activar el sensor.</div><details class="logic"><summary>Lógica del controlador y objetivos</summary><p><b>Entradas:</b> I4 presencia, I5 obstrucción, I6 bloqueo. <b>Salidas:</b> Q4 motor de apertura, Q5 motor de cierre. <b>Temporizador:</b> T2 espera de 4 s antes de cerrar. Las órdenes de abrir y cerrar no se activan simultáneamente.</p><p>Prueba apertura por presencia, cierre automático, detección de obstáculo y bloqueo. Un bloqueo no debe provocar el cierre sobre una persona.</p></details></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="elevador">
+      <div class="container"><div class="section-heading"><span class="eyebrow">4 · Control de elevador · 10 %</span><h2>Elevador de cinco niveles</h2><p>Solicita pisos, observa el movimiento de la cabina y comprueba que las puertas permanezcan bloqueadas mientras se desplaza. Las llamadas se atienden por orden de solicitud.</p></div>
+        <div class="module-layout"><div class="panel simulator lift-sim"><div class="panel-top"><strong>Recorrido de cabina</strong><span id="liftStatus" class="status status-ok">Disponible</span></div><div class="lift-scene"><div class="floor-labels"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="lift-shaft"><div class="floor-lines"></div><div class="lift-car" id="liftCar"><span>▲</span><strong id="carFloor">1</strong><small id="carDoors">Puertas cerradas</small></div></div><div class="lift-explainer"><b>Planta actual</b><strong id="liftFloorLarge">1</strong><span id="liftDirection">En reposo</span><div class="queue-box"><b>Llamadas pendientes</b><span id="liftQueue">Ninguna</span></div></div></div></div>
+          <div class="panel control-panel"><h3>Botonera de piso</h3><div class="floor-buttons" id="floorButtons" aria-label="Seleccionar piso del elevador"></div><div class="row-actions"><button class="btn btn-secondary" id="liftDoorOpen" type="button">Abrir puertas</button><button class="btn btn-outline" id="liftDoorClose" type="button">Cerrar puertas</button></div><div class="switch-line"><label for="liftObstacle">Fotocelda obstruida</label><input id="liftObstacle" type="checkbox"></div><div class="switch-line"><label for="liftStop">Detención de emergencia (simulada)</label><input id="liftStop" type="checkbox"></div><div class="signal-panel" id="liftSignals" aria-live="polite"></div><div class="notice" id="liftMessage" role="status">Selecciona un piso distinto del actual.</div><details class="logic"><summary>Lógica del controlador y objetivos</summary><p><b>Entradas:</b> selección de pisos I7–I11, I12 fotocelda, I13 parada de emergencia. <b>Salidas:</b> Q6 subir, Q7 bajar, Q8 puerta. <b>Memoria:</b> cola de llamadas. <b>Temporizador:</b> T3 apertura de puertas durante 4 s.</p><p>El movimiento requiere puertas cerradas. Nunca se activan subir y bajar simultáneamente. El paro de emergencia suspende el movimiento; la fotocelda impide cerrar las puertas.</p></details></div>
+        </div></div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container"><div class="section-heading"><span class="eyebrow">5 · Monitoreo de servicios · 10 %</span><h2>Consumo y estado de los servicios</h2><p>Activa iluminación, ventilación y uso de agua. Observa indicadores de potencia, acumulación simulada de energía y consumo de agua, con alarmas por condiciones configurables.</p></div>
+        <div class="module-layout"><div class="panel simulator"><div class="panel-top"><strong>Telemetría en tiempo real</strong><span class="pill">Valores didácticos</span></div><div class="service-cards"><div class="service-stat"><span>Potencia actual</span><strong id="powerNow">0.00 kW</strong><small>Electricidad</small></div><div class="service-stat"><span>Energía acumulada</span><strong id="energyTotal">0.000 kWh</strong><small>Durante la simulación</small></div><div class="service-stat"><span>Agua acumulada</span><strong id="waterTotal">0.0 L</strong><small>Durante la simulación</small></div><div class="service-stat"><span>Ocupación</span><strong id="servicePresenceLabel">Sin presencia</strong><small>Sensor ambiental</small></div></div><svg class="trend" id="powerChart" viewBox="0 0 600 170" role="img" aria-label="Gráfica de tendencia de potencia simulada"><path d="M30 15V145H585" stroke="#9db2c0" fill="none" stroke-width="2"/><path d="M30 80H585M30 15H585" stroke="#d6e4ec" fill="none" stroke-dasharray="5 5"/><text x="33" y="12" font-size="12" fill="#5e7284">Potencia (kW)</text><text x="515" y="163" font-size="12" fill="#5e7284">Tiempo →</text><polyline id="powerTrendLine" points="30,145 585,145" fill="none" stroke="#0073b9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="muted small">Modelo simplificado: cargas y caudal constantes. El reloj simulado avanza más rápido que el tiempo real. No son mediciones ni tarifas reales.</p></div>
+          <div class="panel control-panel"><h3>Activación de servicios</h3><div class="switch-line"><label for="servicePresence">Presencia en el edificio</label><input id="servicePresence" type="checkbox" checked></div><div class="switch-line"><label for="serviceLights">Iluminación (1.2 kW)</label><input id="serviceLights" type="checkbox" checked></div><div class="switch-line"><label for="serviceHvac">Ventilación / climatización (2.4 kW)</label><input id="serviceHvac" type="checkbox"></div><div class="switch-line"><label for="serviceWater">Uso de agua (6 L/min)</label><input id="serviceWater" type="checkbox"></div><div class="switch-line"><label for="serviceEco">Modo ahorro: luces automáticas sin presencia</label><input id="serviceEco" type="checkbox" checked></div><div class="row-actions"><label class="field-inline" for="powerLimit">Umbral de alarma (kW)<input type="number" id="powerLimit" value="3.0" min="0.5" max="10" step="0.5"></label></div><div class="signal-panel" id="serviceSignals" aria-live="polite"></div><div class="notice" id="serviceMessage" role="status">Cambia las cargas para observar el consumo.</div><details class="logic"><summary>Lógica del controlador y objetivos</summary><p><b>Entradas:</b> I14 presencia, I15 demanda de iluminación, I16 climatización, I17 flujo de agua. <b>Salidas:</b> Q9 iluminación, Q10 climatización, Q11 alarma de consumo. <b>Mediciones:</b> potencia ilustrativa y acumulación de kWh y litros.</p><p>Prueba el modo ahorro, el encendido de varias cargas y una alarma por superar el umbral. Estos valores provienen de un modelo matemático local, no de sensores físicos.</p></details></div>
+        </div></div>
+    </section>
+
+    <section class="section section-dark" id="registro"><div class="container"><div class="section-heading light"><span class="eyebrow">6 · Auditoría de simulación</span><h2>Registro de eventos</h2><p>Consulta las acciones simuladas y exporta un archivo CSV para documentar tus pruebas.</p></div><div class="panel dark-panel"><div class="panel-top"><strong>Eventos recientes</strong><div class="row-actions"><button class="btn btn-outline light-outline" type="button" id="exportCsv">Exportar CSV</button><button class="btn btn-outline light-outline" type="button" id="clearLog">Limpiar registro</button></div></div><div id="logEntries" class="event-list" role="log" aria-live="polite"></div></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><b>Edificio inteligente · Unidad 7</b><p>Práctica educativa de Sistemas de Automatización basada en el alcance del examen: estacionamiento, acceso, elevador y servicios.</p></div><span>Diseño inspirado en la Guía Interactiva LOGO! 8 · HTML + CSS + JavaScript</span></div></footer>
+</body>
+</html>
